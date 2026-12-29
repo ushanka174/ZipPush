@@ -10,6 +10,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.content.IntentCompat
+import com.example.ui.GitCliViewModel
+import com.example.ui.RepoEditorViewModel
 import com.example.ui.ZipPushApp
 import com.example.ui.ZipPushViewModel
 import com.example.ui.theme.ZipPushTheme
@@ -17,6 +19,8 @@ import com.example.ui.theme.ZipPushTheme
 class MainActivity : ComponentActivity() {
 
     private val viewModel: ZipPushViewModel by viewModels()
+    private val repoEditorViewModel: RepoEditorViewModel by viewModels()
+    private val gitCliViewModel: GitCliViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(
@@ -32,7 +36,11 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             ZipPushTheme {
-                ZipPushApp(viewModel = viewModel)
+                ZipPushApp(
+                    viewModel = viewModel,
+                    repoEditorViewModel = repoEditorViewModel,
+                    gitCliViewModel = gitCliViewModel,
+                )
             }
         }
     }

@@ -94,3 +94,21 @@ data class GitHubBlobResponseDto(
 data class GitHubErrorBodyDto(
     val message: String? = null,
 )
+
+@Serializable
+data class GitHubCommitAuthorDto(
+    val name: String = "",
+    val date: String = "",
+)
+
+@Serializable
+data class GitHubCommitSummaryDto(
+    val message: String = "",
+    val author: GitHubCommitAuthorDto? = null,
+)
+
+@Serializable
+data class GitHubCommitListItemDto(
+    val sha: String,
+    val commit: GitHubCommitSummaryDto,
+)

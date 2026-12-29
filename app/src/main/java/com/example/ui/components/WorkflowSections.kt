@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.CircularProgressIndicator
@@ -273,6 +274,9 @@ fun ConnectSection(
 fun BranchSection(
     uiState: ZipPushUiState,
     onOpenBranchPicker: () -> Unit,
+    onOpenRepoEditor: () -> Unit,
+    onOpenCli: () -> Unit,
+    stagedRepoEditCount: Int,
 ) {
     val enabled = uiState.isConnected && uiState.selectedRepo != null
 
@@ -355,6 +359,50 @@ fun BranchSection(
                 tone = BannerTone.ERROR,
                 message = uiState.branchesError,
             )
+        }
+
+        if (enabled && uiState.remoteSnapshot != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                OutlinedUtilityButton(
+                    label = if (stagedRepoEditCount > 0) {
+                        stringResource(R.string.editor_open_repo_pending, stagedRepoEditCount)
+                    } else {
+                        stringResource(R.string.editor_open_repo_button)
+                    },
+                    onClick = onOpenRepoEditor,
+                    enabled = !uiState.isFetchingTree && !uiState.isPushing,
+                    modifier = Modifier
+                        .weight(1.6f)
+                        .testTag("open_repo_editor_button"),
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Outlined.FolderOpen,
+                            contentDescription = null,
+                            tint = InkSecondary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    },
+                )
+                OutlinedUtilityButton(
+                    label = stringResource(R.string.cli_open_button),
+                    onClick = onOpenCli,
+                    enabled = !uiState.isFetchingTree && !uiState.isPushing,
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("open_git_cli_button"),
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Outlined.Terminal,
+                            contentDescription = null,
+                            tint = InkSecondary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    },
+                )
+            }
         }
     }
 }

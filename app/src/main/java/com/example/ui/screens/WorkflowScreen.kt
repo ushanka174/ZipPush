@@ -93,6 +93,9 @@ fun WorkflowScreen(
     onDisconnect: () -> Unit,
     onOpenRepoPicker: () -> Unit,
     onOpenBranchPicker: () -> Unit,
+    onOpenRepoEditor: () -> Unit,
+    onOpenCli: () -> Unit,
+    stagedRepoEditCount: Int,
     onZipPicked: (Uri) -> Unit,
     onFolderPicked: (Uri) -> Unit,
     onClearSource: () -> Unit,
@@ -248,6 +251,9 @@ fun WorkflowScreen(
                 BranchSection(
                     uiState = uiState,
                     onOpenBranchPicker = onOpenBranchPicker,
+                    onOpenRepoEditor = onOpenRepoEditor,
+                    onOpenCli = onOpenCli,
+                    stagedRepoEditCount = stagedRepoEditCount,
                 )
                 Hairline()
 

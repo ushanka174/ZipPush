@@ -93,6 +93,32 @@ class GitHubApiClient(
             dtos.map { GitHubBranch(name = it.name, commitSha = it.commit.sha, isProtected = it.protected) }
         }
 
+    suspend fun listCommits(
+        token: String,
+        owner: String,
+        repo: String,
+        branch: String,
+        perPage: Int = 10,
+    ): List<com.example.model.GitCommitLogEntry> = withContext(Dispatchers.IO) {
+        val clamped = perPage.coerceIn(1, 50)
+        val branchEnc = encodeSegment(branch)
+        val url = "$API_BASE/repos/${encodeSegment(owner)}/${encodeSegment(repo)}/commits?sha=$branchEnc&per_page=$clamped"
+        val body = try {
+            executeForBody(baseRequest(token, url).get().build())
+        } catch (_: GitHubError.EmptyRepo) {
+            return@withContext emptyList()
+        }
+        val dtos = json.decodeFromString<List<GitHubCommitListItemDto>>(body)
+        dtos.map { dto ->
+            com.example.model.GitCommitLogEntry(
+                sha = dto.sha,
+                message = dto.commit.message.lineSequence().firstOrNull().orEmpty(),
+                author = dto.commit.author?.name.orEmpty(),
+                date = dto.commit.author?.date?.take(10).orEmpty(),
+            )
+        }
+    }
+
     suspend fun createBranch(
         token: String,
         owner: String,
@@ -220,6 +246,74 @@ class GitHubApiClient(
             }
         }
         val request = baseRequest(token, url).post(streamingBody).build()
+        val body = executeForBody(request)
+        json.decodeFromString<GitHubBlobResponseDto>(body).sha
+    }
+
+    /**
+     * Downloads raw blob bytes from GitHub up to [maxBytes] (default 2 MB for text editing).
+     * Throws [GitHubError.Validation] if the remote blob exceeds [maxBytes].
+     */
+    suspend fun fetchBlobBytes(
+        token: String,
+        owner: String,
+        repo: String,
+        blobSha: String,
+        maxBytes: Long = 2L * 1024L * 1024L,
+    ): ByteArray = withContext(Dispatchers.IO) {
+        val url = "$API_BASE/repos/${encodeSegment(owner)}/${encodeSegment(repo)}/git/blobs/${encodeSegment(blobSha)}"
+        val request = baseRequest(token, url)
+            .header("Accept", "application/vnd.github.raw+json")
+            .get()
+            .build()
+        try {
+            client.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) {
+                    val errBody = response.body?.string().orEmpty()
+                    throw mapHttpError(response, errBody, branchContext = null)
+                }
+                val contentLength = response.body?.contentLength() ?: -1L
+                if (contentLength > maxBytes) {
+                    throw GitHubError.Validation("File is too large to edit on device.")
+                }
+                val stream = response.body?.byteStream() ?: return@withContext ByteArray(0)
+                val out = java.io.ByteArrayOutputStream()
+                val buf = ByteArray(16 * 1024)
+                var total = 0L
+                while (true) {
+                    val read = stream.read(buf)
+                    if (read <= 0) break
+                    total += read
+                    if (total > maxBytes) {
+                        throw GitHubError.Validation("File is too large to edit on device.")
+                    }
+                    out.write(buf, 0, read)
+                }
+                out.toByteArray()
+            }
+        } catch (e: GitHubError) {
+            throw e
+        } catch (e: IOException) {
+            throw GitHubError.Network(e.message ?: "Network request failed.")
+        }
+    }
+
+    /**
+     * Uploads an in-memory edited/created file byte array as a Git blob via base64 encoding.
+     */
+    suspend fun createBlobFromBytes(
+        token: String,
+        owner: String,
+        repo: String,
+        bytes: ByteArray,
+    ): String = withContext(Dispatchers.IO) {
+        val url = "$API_BASE/repos/${encodeSegment(owner)}/${encodeSegment(repo)}/git/blobs"
+        val encoded = Base64.encodeToString(bytes, Base64.NO_WRAP)
+        val payload = buildJsonObject {
+            put("encoding", "base64")
+            put("content", encoded)
+        }.toString()
+        val request = baseRequest(token, url).post(payload.toRequestBody(JSON_MEDIA_TYPE)).build()
         val body = executeForBody(request)
         json.decodeFromString<GitHubBlobResponseDto>(body).sha
     }
