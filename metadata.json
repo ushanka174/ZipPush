@@ -1,0 +1,6 @@
+{
+  "name": "ZipPush",
+  "description": "Push a .zip archive or folder to a GitHub branch in one commit via the Git Data API",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

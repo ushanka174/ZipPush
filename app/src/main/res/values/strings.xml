@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name">ZipPush</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_refresh">Refresh</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_toggle_token_visibility">Toggle token visibility</string>
+    <string name="cd_expand_section">Expand or collapse section</string>
+    <string name="cd_clear_source">Clear selected source</string>
+    <string name="cd_open_github">Open commit on GitHub</string>
+    <string name="cd_private_repo">Private repository</string>
+    <string name="cd_public_repo">Public repository</string>
+
+    <string name="section_connect">1. Connect GitHub</string>
+    <string name="section_branch">2. Target Branch</string>
+    <string name="section_source">3. Source Files</string>
+    <string name="section_diff">4. Diff Preview</string>
+    <string name="section_push">5. Commit &amp; Push</string>
+
+    <string name="token_label">Personal Access Token</string>
+    <string name="token_placeholder">ghp_… or github_pat_…</string>
+    <string name="token_hint">Classic token with repo scope, or fine-grained token with Contents: Read &amp; Write.</string>
+    <string name="action_connect">Connect</string>
+    <string name="action_connecting">Validating…</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="status_not_connected">Not connected</string>
+    <string name="status_connected_as">Connected as @%1$s</string>
+
+    <string name="repo_select_prompt">Select repository</string>
+    <string name="repo_change">Change</string>
+    <string name="repo_picker_title">Repositories</string>
+    <string name="repo_search_placeholder">Filter repositories…</string>
+    <string name="repo_empty_search">No matching repositories</string>
+    <string name="repo_empty_list">No repositories found</string>
+    <string name="repo_default_badge">default</string>
+
+    <string name="branch_picker_title">Branches</string>
+    <string name="branch_switch">Switch</string>
+    <string name="branch_create_title">Create branch from %1$s</string>
+    <string name="branch_name_placeholder">new-branch-name</string>
+    <string name="branch_create_action">Create</string>
+    <string name="branch_creating">Creating…</string>
+    <string name="branch_empty_repo_notice">Empty repository — initial commit will create %1$s</string>
+    <string name="branch_search_placeholder">Filter branches…</string>
+    <string name="branch_locked_hint">Select a repository first</string>
+
+    <string name="source_pick_zip">Pick .zip</string>
+    <string name="source_pick_folder">Pick folder</string>
+    <string name="source_shared_badge">Shared</string>
+    <string name="source_scanning">Scanning and hashing files…</string>
+    <string name="source_strip_root">Strip root folder (%1$s/)</string>
+    <string name="source_strip_root_disabled">Strip single root folder (none detected)</string>
+    <string name="source_ignored_summary">%1$d ignored (.git, node_modules, .DS_Store, __MACOSX)</string>
+    <string name="source_empty_warning">No valid files found after ignore rules.</string>
+    <string name="source_files_summary">%1$d files · %2$s</string>
+
+    <string name="diff_mode_overlay">Overlay</string>
+    <string name="diff_mode_mirror">Mirror</string>
+    <string name="diff_mirror_warning">Mirror mode deletes remote files missing from this source. Review Deleted files carefully before pushing.</string>
+    <string name="diff_computing">Fetching remote tree &amp; computing diff…</string>
+    <string name="diff_locked_hint">Connect, pick a branch, and select a source to preview changes.</string>
+    <string name="diff_truncated_warning">Remote tree is truncated by GitHub (>100k entries). Mirror deletions are disabled to prevent accidental data loss.</string>
+    <string name="diff_added">Added</string>
+    <string name="diff_modified">Modified</string>
+    <string name="diff_unchanged">Unchanged</string>
+    <string name="diff_deleted">Deleted</string>
+    <string name="diff_select_all">All</string>
+    <string name="diff_select_none">None</string>
+    <string name="diff_no_changes">No changes to push — all files match remote.</string>
+    <string name="diff_empty_repo_info">Empty repository — all selected files will be added as the initial commit.</string>
+
+    <string name="commit_message_label">Commit message</string>
+    <string name="commit_message_default">Update from zip (%1$d files)</string>
+    <string name="push_action">Push</string>
+    <string name="push_action_count">Push %1$d changes</string>
+    <string name="push_uploading_progress">%1$d / %2$d files uploaded</string>
+    <string name="push_stage_tree">Creating Git tree…</string>
+    <string name="push_stage_commit">Creating commit…</string>
+    <string name="push_stage_ref">Updating branch ref…</string>
+    <string name="push_success_title">Pushed to %1$s</string>
+    <string name="push_success_open">Open Commit on GitHub</string>
+    <string name="push_success_refresh">Refresh Diff</string>
+    <string name="push_conflict_title">Branch changed remotely</string>
+    <string name="push_conflict_body">New commits exist on %1$s (non-fast-forward). Refresh the remote tree and review the diff before retrying.</string>
+    <string name="push_conflict_action">Refresh &amp; Retry</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="confirm_mirror_title">Confirm Mirror Push</string>
+    <string name="confirm_mirror_body">This commit will permanently remove %1$d file(s) from %2$s@%3$s that are not present in your source.</string>
+    <string name="confirm_mirror_proceed">Delete &amp; Push</string>
+    <string name="confirm_cancel">Cancel</string>
+    <string name="error_no_shared_file">Could not read the shared file.</string>
+    <string name="error_cannot_open_browser">No browser available to open the commit URL.</string>
+    <string name="error_invalid_branch_name">Invalid branch name. Avoid spaces, .., or control characters.</string>
+    <string name="action_show_ignored">Ignored</string>
+</resources>
